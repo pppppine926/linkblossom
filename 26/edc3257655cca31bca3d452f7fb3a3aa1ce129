@@ -1,0 +1,16 @@
+.gitignore
+  h_9b2c8c777734fa 1-2
+index.html
+  h_9b2c8c777734fa 1-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "26edc3257655cca31bca3d452f7fb3a3aa1ce129",
+  "prompts": {},
+  "humans": {
+    "h_9b2c8c777734fa": {
+      "author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  }
+}
