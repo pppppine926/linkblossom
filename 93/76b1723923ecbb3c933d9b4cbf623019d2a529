@@ -1,0 +1,14 @@
+index.html
+  h_9b2c8c777734fa 1,4-8,11-18,21-25,29-32,34-37,76-117,131,137,139,143,146-147,154-171,173,175-247
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9376b1723923ecbb3c933d9b4cbf623019d2a529",
+  "prompts": {},
+  "humans": {
+    "h_9b2c8c777734fa": {
+      "author": "铭希 <mingxi.zjj@antgroup.com>"
+    }
+  }
+}
