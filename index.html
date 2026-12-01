@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>石头连连看</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 0%,#e6ddc3,transparent 60%),#f4eee1;color:#293b34;font-family:"PingFang SC","Microsoft Yahei",sans-serif}main{width:min(780px,96vw);margin:24px auto}header,.stats,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-family:serif;font-size:clamp(28px,5vw,45px);letter-spacing:.08em;margin:0}header{border-bottom:1px solid #b5b49e;padding:0 4px 15px}.level{font-weight:bold;font-size:17px}.stats{margin:15px 4px;font-variant-numeric:tabular-nums}.bar{height:5px;background:#d0d0bc;flex:1;border-radius:5px;overflow:hidden}.bar i{display:block;background:#547967;height:100%}#frame{position:relative;background:radial-gradient(ellipse at top,#43554a,#263830);border:6px solid #635849;border-radius:18px;box-shadow:inset 0 0 0 2px #aa9981,0 8px 20px #453c2826;padding:clamp(13px,3vw,28px)}#board{display:grid;gap:clamp(3px,.7vw,6px)}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #ee993a;outline-offset:2px}.tile{position:relative;aspect-ratio:1;display:grid;place-items:center;border:1px solid #ae9c7e;border-radius:27% 30% 24% 28%;background:radial-gradient(ellipse at 23% 15%,#fff7dd99,transparent 65%),linear-gradient(145deg,#e5d8b7,#c0ad89);box-shadow:inset 1px 2px 1px #fff6d9,inset -2px -4px 2px #8f7d62,0 2px 1px #17251e;color:var(--ink);padding:10%;transition:transform .12s}.tile svg{width:92%;height:92%;filter:drop-shadow(0 1px 0 #fff2cf)}.tile.selected,.tile.hint{outline:3px solid #ffc265;transform:translateY(-2px)}.tile.hint{outline-color:#a9e5c3}.tile.empty{visibility:hidden}#line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}footer{margin:14px 2px;flex-wrap:wrap}nav button,dialog button{border:1px solid #aaa78f;border-radius:20px;background:#faf6e9;color:#344a3f;padding:8px 15px;font-weight:600}#status{font-size:14px;min-height:22px}dialog{width:min(360px,88vw);text-align:center;border:1px solid #a1977b;border-radius:18px;background:#f9f4e6;color:#293b34;padding:28px}dialog::backdrop{background:#1a2c24aa}dialog p{line-height:1.7}dialog button{margin:4px}#ok{background:#375847;color:white}@media(max-width:560px){main{margin:14px auto}footer{justify-content:center}#status{width:100%;text-align:center}.stats{font-size:14px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 0%,#e6ddc3,transparent 60%),#f4eee1;color:#293b34;font-family:"PingFang SC","Microsoft Yahei",sans-serif}main{width:min(780px,96vw);margin:24px auto}header,.stats,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-family:serif;font-size:clamp(28px,5vw,45px);letter-spacing:.08em;margin:0}header{border-bottom:1px solid #b5b49e;padding:0 4px 15px}.level{font-weight:bold;font-size:17px}.stats{margin:15px 4px;font-variant-numeric:tabular-nums}.bar{height:5px;background:#d0d0bc;flex:1;border-radius:5px;overflow:hidden}.bar i{display:block;background:#547967;height:100%}#frame{position:relative;background:radial-gradient(ellipse at top,#43554a,#263830);border:6px solid #635849;border-radius:18px;box-shadow:inset 0 0 0 2px #aa9981,0 8px 20px #453c2826;padding:clamp(13px,3vw,28px)}#board{display:grid;gap:clamp(3px,.7vw,6px)}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #ee993a;outline-offset:2px}.tile{position:relative;aspect-ratio:1;display:grid;place-items:center;border:1px solid #ae9c7e;border-radius:27% 30% 24% 28%;background:radial-gradient(ellipse at 23% 15%,#fff7dd99,transparent 65%),linear-gradient(145deg,#e5d8b7,#c0ad89);box-shadow:inset 1px 2px 1px #fff6d9,inset -2px -4px 2px #8f7d62,0 2px 1px #17251e;color:var(--ink);padding:0;width:100%;min-width:0;min-height:0;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent}.tile svg{position:absolute;inset:14%;width:72%;height:72%;filter:drop-shadow(0 1px 0 #fff2cf)}.tile.selected,.tile.hint{outline:3px solid #ffc265}.tile.hint{outline-color:#a9e5c3}.tile.empty{visibility:hidden}#line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}footer{margin:14px 2px;flex-wrap:wrap}nav button,dialog button{border:1px solid #aaa78f;border-radius:20px;background:#faf6e9;color:#344a3f;padding:8px 15px;font-weight:600}#status{font-size:14px;min-height:22px}dialog{width:min(360px,88vw);text-align:center;border:1px solid #a1977b;border-radius:18px;background:#f9f4e6;color:#293b34;padding:28px}dialog::backdrop{background:#1a2c24aa}dialog p{line-height:1.7}dialog button{margin:4px}#ok{background:#375847;color:white}@media(max-width:560px){body{align-items:start;-webkit-text-size-adjust:100%;text-size-adjust:100%}main{margin:14px auto}footer{justify-content:center}#status{width:100%;text-align:center}.stats{font-size:14px}}
 </style><main><header><h1>石头连连看</h1><span class="level" id="level"></span></header><div class="stats"><b id="pairs"></b><div class="bar"><i id="progress"></i></div><span id="time"></span></div><section id="frame"><div id="board"></div><svg id="line" aria-hidden="true"></svg></section><footer><span id="status" role="status"></span><nav><button id="hint">提示</button><button id="mix">洗牌</button><button id="pause">暂停</button></nav></footer></main><dialog id="modal"><h2 id="title"></h2><p id="desc"></p><button id="ok"></button><button id="again">重玩本关</button></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -18,7 +18,26 @@ const motifs=[
  ['螺旋','#735386','M12 12q3-3 4 1c1 5-8 6-9 0C5 3 20 2 21 12c1 11-16 14-19 1'],
  ['松树','#486241','M12 2 5 12h4l-6 6h8v4h2v-4h8l-6-6h4Z']
 ];
-const stages=[[6,6,6],[6,8,9],[8,8,12]];
+const stages=[
+ {cols:6,rows:6,types:6,rule:'原位',mode:'fixed'},
+ {cols:6,rows:8,types:9,rule:'向左靠拢',mode:'left'},
+ {cols:8,rows:8,types:12,rule:'向下落底',mode:'down'}
+];
+function settle(mode){
+ if(mode==='fixed')return;
+ const left=mode==='left';
+ const lines=left?rows:cols;
+ const length=left?cols:rows;
+ for(let line=0;line<lines;line++){
+  const index=step=>left?line*cols+step:(rows-1-step)*cols+line;
+  let filled=0;
+  for(let step=0;step<length;step++){
+   const value=board[index(step)];
+   if(value!==null)board[index(filled++)]=value;
+  }
+  while(filled<length)board[index(filled++)]=null;
+ }
+}
 let stage,rows,cols,board,selected,locked,startTime,elapsed,timer,finishAction;
 function shuffled(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function path(a,b){
@@ -50,11 +69,28 @@ function ensureMove(){
  [board[b],board[mate]]=[board[mate],board[b]];return true
 }
 function draw(){
- $('board').style.gridTemplateColumns='repeat('+cols+',1fr)';
- $('board').replaceChildren(...board.map((v,i)=>{const btn=document.createElement('button');btn.className='tile';
- if(v===null){btn.classList.add('empty');btn.disabled=true;return btn}
- const [name,color,d]=motifs[v];btn.setAttribute('aria-label',name);btn.style.setProperty('--ink',color);
- btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';btn.onclick=()=>choose(i);return btn}));
+ const grid=$('board');
+ grid.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+ if(grid.children.length!==board.length){
+  grid.replaceChildren(...board.map((_,i)=>{
+   const btn=document.createElement('button');
+   btn.className='tile';
+   btn.onclick=()=>choose(i);
+   return btn;
+  }));
+ }
+ board.forEach((value,i)=>{
+  const btn=grid.children[i];
+  if(btn.dataset.stone===String(value))return;
+  btn.dataset.stone=String(value);
+  btn.disabled=value===null;
+  btn.classList.toggle('empty',btn.disabled);
+  if(btn.disabled){btn.replaceChildren();btn.removeAttribute('aria-label');return}
+  const [name,color,d]=motifs[value];
+  btn.setAttribute('aria-label',name);
+  btn.style.setProperty('--ink',color);
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';
+ });
  const left=board.filter(v=>v!==null).length/2;$('pairs').textContent='剩余 '+left+' 对';$('progress').style.width=100*left/(rows*cols/2)+'%';
 }
 function clearMarks(){document.querySelectorAll('.selected,.hint').forEach(el=>el.classList.remove('selected','hint'))}
@@ -68,18 +104,18 @@ function choose(i){
  const spacing=tiles[1].getBoundingClientRect().left-origin.left,sy=tiles[cols].getBoundingClientRect().top-origin.top;
  const pts=p.map(([x,y])=>[Math.max(2,Math.min(box.width-2,origin.left-box.left+origin.width/2+x*spacing)),Math.max(2,Math.min(box.height-2,origin.top-box.top+origin.height/2+y*sy))].join(','));
  $('line').innerHTML='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#ffca74" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
- setTimeout(()=>{board[a]=board[i]=null;$('line').replaceChildren();locked=false;draw();
- if(board.every(v=>v===null)){stopClock();dialog(stage===2?'全部通关！':'本关完成','本关用时 '+$('time').textContent,stage===2?'再玩一次':'下一关',()=>begin((stage+1)%3));return}
- const adjusted=ensureMove();if(adjusted)draw();$('status').textContent=adjusted?'已自动调整棋盘，可以继续配对。':'配对成功，再找一对。';},240)
+ setTimeout(()=>{board[a]=board[i]=null;$('line').replaceChildren();locked=false;settle(stages[stage].mode);
+ if(board.every(v=>v===null)){draw();stopClock();dialog(stage===2?'全部通关！':'本关完成','本关用时 '+$('time').textContent,stage===2?'再玩一次':'下一关',()=>begin((stage+1)%3));return}
+ const adjusted=ensureMove();draw();$('status').textContent=adjusted?'已自动调整棋盘，可以继续配对。':'配对成功，再找一对。';},240)
 }
 function tick(){let sec=Math.floor((elapsed+performance.now()-startTime)/1000);$('time').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function runClock(){startTime=performance.now();tick();timer=setInterval(tick,250)}
 function stopClock(){tick();elapsed+=performance.now()-startTime;clearInterval(timer)}
-function begin(n){clearInterval(timer);stage=n;[cols,rows]=stages[n];let types=stages[n][2];board=shuffled(Array.from({length:cols*rows},(_,i)=>Math.floor(i/2)%types));ensureMove();selected=null;locked=false;elapsed=0;$('level').textContent='第 '+(n+1)+' / 3 关';$('status').textContent='连接相同图案，最多转两个弯，可绕过棋盘边缘。';draw();runClock()}
+function begin(n){clearInterval(timer);stage=n;clearMarks();({cols,rows}=stages[n]);const types=stages[n].types;board=shuffled(Array.from({length:cols*rows},(_,i)=>Math.floor(i/2)%types));ensureMove();selected=null;locked=false;elapsed=0;$('level').textContent='第 '+(n+1)+' 关 · '+stages[n].rule;$('status').textContent='连接相同图案，最多转两个弯，可绕过棋盘边缘。';draw();runClock()}
 function dialog(title,desc,label,action,restart=false){$('title').textContent=title;$('desc').textContent=desc;$('ok').textContent=label;$('again').hidden=!restart;finishAction=action;$('modal').showModal()}
 $('ok').onclick=()=>{$('modal').close();finishAction()};$('again').onclick=()=>{$('modal').close();begin(stage)};$('modal').oncancel=e=>e.preventDefault();
 $('hint').onclick=()=>{if(locked)return;clearMarks();selected=null;possible()?.forEach(i=>$('board').children[i].classList.add('hint'));$('status').textContent='浅绿色标记的两块石头可以相连。'};
-$('mix').onclick=()=>{if(locked)return;const values=shuffled(board.filter(v=>v!==null));board=board.map(v=>v===null?null:values.pop());ensureMove();selected=null;draw();$('status').textContent='已洗牌，空位保留。'};
+$('mix').onclick=()=>{if(locked)return;clearMarks();const values=shuffled(board.filter(v=>v!==null));board=board.map(v=>v===null?null:values.pop());ensureMove();selected=null;draw();$('status').textContent='已洗牌，空位保留。'};
 $('pause').onclick=()=>{if(locked)return;stopClock();dialog('游戏暂停','第 '+(stage+1)+' 关 · 本关用时 '+$('time').textContent,'继续游戏',runClock,true)};
 begin(0);
 </script></html>
